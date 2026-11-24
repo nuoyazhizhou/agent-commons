@@ -291,6 +291,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--apply", action="store_true", help="写入落点")
     parser.add_argument("--expert", action="append", metavar="NAME", help="只处理指定专家包（可重复）")
     parser.add_argument("--export", metavar="DIR", help="只把完整包合成到 DIR，不碰宿主")
+    parser.add_argument(
+        "--check-source",
+        action="store_true",
+        help="只校验池 + 元数据能合成完整包（不依赖宿主落点，CI 用）",
+    )
     parser.add_argument("--json", action="store_true", help="输出 JSON（CI 解析用）")
     try:
         args = parser.parse_args(argv)
@@ -311,6 +316,13 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, FileNotFoundError) as exc:
         print(f"失败：{exc}", file=sys.stderr)
         return EXIT_VIOLATION
+
+    if args.check_source:
+        # expert_plan 已经核对元数据自洽与池内文件存在；能走到这里即源合法。
+        # CI 上没有 ~/.workbuddy 落点，--check 会全报缺失，故单列此模式避免假红。
+        for name, plan in plans.items():
+            print(f"SOURCE OK {name:<44} files={len(plan)}")
+        return EXIT_OK
 
     if args.export:
         out_root = Path(args.export)
