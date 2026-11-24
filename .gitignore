@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.in_use/
+
+# 构建产物：mount.py --export 生成的完整专家包
+dist/
+
+# 评审台账与看板快照随项目走，不入公共库
+.local/

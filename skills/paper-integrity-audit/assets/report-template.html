@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{论文标题}} - 论文完整性核查报告</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --ink-2:#4a5160; --ink-3:#7b8494;
+    --line:#e4e7ec; --brand:#2f5fd8; --brand-soft:#eaf0ff;
+    --fatal:#c0392b; --major:#e07b16; --minor:#2f8f5b; --info:#5b6b7c;
+    --fatal-bg:#fdeceb; --major-bg:#fff4e6; --minor-bg:#eaf7ef; --info-bg:#eef1f5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.7;}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px;}
+  header.top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--brand);font-weight:700;text-transform:uppercase;}
+  h1{margin:8px 0 6px;font-size:24px;line-height:1.4;}
+  .meta{color:var(--ink-3);font-size:13px;}
+  .meta span{margin-right:18px;display:inline-block;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .card .k{font-size:12px;color:var(--ink-3);}
+  .card .v{font-size:26px;font-weight:700;margin-top:4px;}
+  .risk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .risk .badge{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;}
+  .risk .txt{color:var(--ink-2);font-size:14px;flex:1;min-width:260px;}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+  h2{font-size:18px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--ink-2);}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .filters button{border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;}
+  .filters button.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:#fafbfc;color:var(--ink-2);font-weight:600;font-size:13px;}
+  td.id{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink-3);white-space:nowrap;}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;white-space:nowrap;}
+  .t-fatal{background:var(--fatal-bg);color:var(--fatal);}
+  .t-major{background:var(--major-bg);color:var(--major);}
+  .t-minor{background:var(--minor-bg);color:var(--minor);}
+  .t-info{background:var(--info-bg);color:var(--info);}
+  blockquote{margin:6px 0;padding:8px 12px;background:#fafbfc;border-left:3px solid var(--line);
+    color:var(--ink-2);font-size:13.5px;border-radius:0 6px 6px 0;}
+  a{color:var(--brand);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .bar{height:8px;border-radius:999px;background:#eceff3;overflow:hidden;min-width:90px;}
+  .bar i{display:block;height:100%;}
+  .rw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+  .rw>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .rw .lb{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:6px;}
+  .note{background:var(--brand-soft);border:1px solid #d5e0fb;border-radius:10px;padding:14px 16px;color:var(--ink-2);font-size:13.5px;}
+  ul.tight{margin:6px 0 0;padding-left:20px;}
+  ul.tight li{margin-bottom:4px;}
+  footer{color:var(--ink-3);font-size:12.5px;text-align:center;padding:8px 0;}
+  @media print{body{background:#fff;} .filters{display:none;} section{break-inside:avoid;}}
+  @media (max-width:720px){.rw{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Paper Integrity Audit Report</div>
+    <h1>{{论文标题}}</h1>
+    <div class="meta">
+      <span>论文类型：{{本科/硕博/期刊}}</span>
+      <span>学科：{{学科}}</span>
+      <span>引用规范：{{GB/T 7714}}</span>
+      <span>核查日期：{{YYYY-MM-DD}}</span>
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="k">核查项总数</div><div class="v">{{N}}</div></div>
+    <div class="card"><div class="k">问题总数</div><div class="v">{{M}}</div></div>
+    <div class="card"><div class="k">致命 / 严重</div><div class="v" style="color:var(--fatal)">{{A}} / {{B}}</div></div>
+    <div class="card"><div class="k">参考文献核验</div><div class="v">{{核验条数}}</div></div>
+    <div class="card"><div class="k">引用异常率</div><div class="v">{{x%}}</div></div>
+  </div>
+
+  <div class="risk">
+    <div class="badge" style="background:{{riskBg}};color:{{riskFg}}">总体风险：{{高/中/低}}</div>
+    <div class="txt">{{一句话风险判断，例如：存在 1 条致命问题与 4 条严重问题，主要为参考文献虚构与数据自相矛盾，建议在提交前完成整改。}}</div>
+  </div>
+
+  <section>
+    <h2>核查范围与假设</h2>
+    <ul class="tight">
+      <li>核查材料：{{全文 / 仅第X章 / 仅参考文献}}</li>
+      <li>核查维度：引用真实性、事实与数据、文本复用、AI 痕迹、内部一致性、引用格式</li>
+      <li>引用规范默认 GB/T 7714{{，用户指定为 XXX}}</li>
+      <li>已知盲区：{{如付费库不可达、仅题录层面核验、图表原件未提供}}</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>问题清单</h2>
+    <div class="filters">
+      <button class="on" data-f="all">全部</button>
+      <button data-f="fatal">致命</button>
+      <button data-f="major">严重</button>
+      <button data-f="minor">一般</button>
+      <button data-f="info">提示</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:74px">编号</th><th style="width:120px">位置</th><th style="width:78px">等级</th><th style="width:88px">类型</th><th>问题描述与证据</th><th style="width:220px">修改建议</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr data-lv="fatal">
+          <td class="id">C-003</td>
+          <td>参考文献 [12]</td>
+          <td><span class="tag t-fatal">致命</span></td>
+          <td>引用真实性</td>
+          <td>
+            题名精确检索在 Crossref、OpenAlex、CNKI 均零命中，DOI <code>10.xxxx/xxx</code> 无法解析。
+            <blockquote>原文标注：{{引用条目原文}}</blockquote>
+            证据：Crossref API（{{链接}}）、OpenAlex（{{链接}}），核查日期 {{YYYY-MM-DD}}
+          </td>
+          <td>删除该条并替换为可核实的同类文献；若确为真实文献，补充出版社与卷期页码。</td>
+        </tr>
+        <tr data-lv="major">
+          <td class="id">F-012</td>
+          <td>3.2 节第 1 段</td>
+          <td><span class="tag t-major">严重</span></td>
+          <td>事实与数据</td>
+          <td>
+            正文称「2024 年市场规模达 1200 亿元」，与来源 A（{{链接}}）的 980 亿元不一致。
+            <blockquote>原文摘录：{{……}}</blockquote>
+            证据：{{来源名称}}（{{链接}}），核查日期 {{YYYY-MM-DD}}
+          </td>
+          <td>更正为 980 亿元并标注统计口径（现价/不变价）与数据年份。</td>
+        </tr>
+        <tr data-lv="minor">
+          <td class="id">S-004</td>
+          <td>全文</td>
+          <td><span class="tag t-minor">一般</span></td>
+          <td>引用格式</td>
+          <td>参考文献表中 3 条缺失页码、2 条期刊名使用缩写但未给出缩写对照表。</td>
+          <td>按 GB/T 7714 补齐「卷(期):起止页码」字段。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>参考文献核验表</h2>
+    <table>
+      <thead>
+        <tr><th style="width:74px">编号</th><th style="width:42px">序</th><th>论文中的引用</th><th style="width:110px">核验状态</th><th>证据（来源 + 链接 + 日期）</th><th style="width:180px">处置建议</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="id">C-001</td><td>[1]</td><td>{{引用文本}}</td><td><span class="tag t-minor">确认存在</span></td><td>{{Crossref / 期刊官网链接}}，{{YYYY-MM-DD}}</td><td>—</td></tr>
+        <tr><td class="id">C-003</td><td>[12]</td><td>{{引用文本}}</td><td><span class="tag t-fatal">高度疑似虚构</span></td><td>{{检索库与检索式}}，{{YYYY-MM-DD}}</td><td>删除或替换</td></tr>
+        <tr><td class="id">C-007</td><td>[20]</td><td>{{引用文本}}</td><td><span class="tag t-major">信息错配</span></td><td>{{正确字段}}，{{YYYY-MM-DD}}</td><td>更正作者/年份/页码</td></tr>
+        <tr><td class="id">C-011</td><td>[31]</td><td>{{引用文本}}</td><td><span class="tag t-info">无法核实</span></td><td>{{盲区说明}}，{{YYYY-MM-DD}}</td><td>作者补充原文首页</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>AI 生成痕迹风险分层</h2>
+    <table>
+      <thead><tr><th style="width:150px">章节 / 段落</th><th style="width:110px">风险层级</th><th style="width:150px">强度</th><th>观测到的特征</th><th style="width:200px">改写方向</th></tr></thead>
+      <tbody>
+        <tr><td>2.1 文献综述</td><td><span class="tag t-fatal">高</span></td>
+          <td><div class="bar"><i style="width:82%;background:var(--fatal)"></i></div></td>
+          <td>段落长度高度均匀；连续 5 段以「首先/其次/最后」展开；缺少具体样本与方法细节；引用均为高层综述。</td>
+          <td>补入一手数据与作者立场，打破工整三段式。</td></tr>
+        <tr><td>4.3 结果讨论</td><td><span class="tag t-major">中</span></td>
+          <td><div class="bar"><i style="width:54%;background:var(--major)"></i></div></td>
+          <td>总结段空泛；连接词密度偏高；部分结论缺数据支撑。</td>
+          <td>删除套话，替换为具体结论与局限。</td></tr>
+        <tr><td>3 研究方法</td><td><span class="tag t-minor">低</span></td>
+          <td><div class="bar"><i style="width:18%;background:var(--minor)"></i></div></td>
+          <td>含实验条件、参数取值与异常值处理等一手细节。</td>
+          <td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:14px">
+      本节为基于文体与结构特征的<strong>风险研判</strong>，不构成对作者是否使用生成式 AI 的判定。当前检测技术存在显著假阳性（规范写作、非母语写作、翻译稿易被误判）与假阴性（人工改写可绕过）。结论仅供作者自查，不作为学术不端认定依据。
+    </div>
+  </section>
+
+  <section>
+    <h2>纠偏改写对照</h2>
+    <div class="rw">
+      <div><div class="lb">原文（F-012｜严重）</div>{{原文表述}}</div>
+      <div><div class="lb">建议修改为</div>{{修改后表述}}</div>
+    </div>
+    <div class="rw">
+      <div><div class="lb">原文（T-003｜严重）</div>{{原文表述}}</div>
+      <div><div class="lb">建议修改为（补引用 + 实质释义）</div>{{修改后表述}}</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>方法说明与局限</h2>
+    <ul class="tight">
+      <li><strong>取证方式</strong>：对每条断言做公开检索比对，标注来源名称、链接与核查日期；无证据者标注「无法核实」。</li>
+      <li><strong>查重边界</strong>：本报告为公开可索引内容的比对，不能替代知网 / Turnitin / iThenticate 等查重系统，未检出不代表无重合，最终以学校或期刊指定系统结果为准。</li>
+      <li><strong>AI 检测边界</strong>：仅做文体特征风险研判，不作判定，存在假阳性与假阴性。</li>
+      <li><strong>覆盖面</strong>：{{已核查 X 章 / Y 条参考文献；未核查部分列明盲区}}。</li>
+      <li><strong>定性权</strong>：学术不端的认定权归学位委员会或期刊编辑部，本报告仅提供证据链与风险判断。</li>
+    </ul>
+  </section>
+
+  <footer>论文完整性核查报告 · 由「维真 · 论文核查与学术规范审校专家」生成 · {{YYYY-MM-DD}}</footer>
+</div>
+
+<script>
+  var btns = document.querySelectorAll('.filters button');
+  var rows = document.querySelectorAll('#rows tr');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.getAttribute('data-f');
+      rows.forEach(function(r){
+        r.style.display = (f === 'all' || r.getAttribute('data-lv') === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

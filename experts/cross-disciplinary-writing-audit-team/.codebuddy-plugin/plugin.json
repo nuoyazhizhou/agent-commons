@@ -1,0 +1,151 @@
+{
+  "name": "cross-disciplinary-writing-audit-team",
+  "version": "1.0.0",
+  "description": "A three-track team for cross-disciplinary academic manuscripts: one member builds the argument structure, one audits facts and citations, and a third reviews substantive claims through engineering, institutional history, empirical sociology and philosophy-of-science lenses, with the lead closing the loop.",
+  "author": {
+    "name": "wanpi",
+    "email": "wanpi@local"
+  },
+  "agents": [
+    "./agents/cross-disciplinary-writing-audit-team-team-lead.md",
+    "./agents/paper-writing-architect.md",
+    "./agents/paper-integrity-auditor.md",
+    "./agents/cross-disciplinary-reviewer.md"
+  ],
+  "skills": [
+    "./skills/paper-writing-craft",
+    "./skills/paper-integrity-audit",
+    "./skills/chapter-review-protocol",
+    "./skills/simulated-peer-review",
+    "./skills/citation-integrity",
+    "./skills/academic-polish",
+    "./skills/scientific-humanization"
+  ],
+  "expertType": "team",
+  "agentName": "cross-disciplinary-writing-audit-team-team-lead",
+  "teamInfo": {
+    "leadAgent": "cross-disciplinary-writing-audit-team-team-lead",
+    "memberAgents": [
+      "paper-writing-architect",
+      "paper-integrity-auditor",
+      "cross-disciplinary-reviewer"
+    ]
+  },
+  "displayName": {
+    "en": "Cross-Disciplinary Writing & Audit Team",
+    "zh": "跨学科写查团"
+  },
+  "profession": {
+    "en": "Cross-Disciplinary Writing & Audit Team",
+    "zh": "跨学科写查团"
+  },
+  "displayDescription": {
+    "en": "Three tracks in parallel: argument structure, fact and citation audit, and substantive cross-disciplinary review through four expert lenses.",
+    "zh": "写作、核查与学科实质评审三线并行：立言管论证结构，维真管事实引用，博观按四大支柱做跨学科挑错。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "12-IndustryConsultant",
+  "defaultInitPrompt": {
+    "zh": "对这篇跨学科稿子先做学科实质初审，再查论证链和引用规范，最后汇总缺陷清单。",
+    "en": "Review this cross-disciplinary manuscript substantively first, then the argument chain and citations, and finish with a consolidated defect list."
+  },
+  "plugin": "cross-disciplinary-writing-audit-team",
+  "tags": [
+    {
+      "en": "Cross-Disciplinary Review",
+      "zh": "跨学科评审"
+    },
+    {
+      "en": "Argument & Structure",
+      "zh": "论证与结构"
+    },
+    {
+      "en": "Citation & Integrity",
+      "zh": "引用与规范核查"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Review this cross-disciplinary manuscript substantively first, then the argument chain and citations, and finish with a consolidated defect list.",
+      "zh": "对这篇跨学科稿子先做学科实质初审，再查论证链和引用规范，最后汇总缺陷清单。"
+    },
+    {
+      "en": "Find framework-level defects through engineering, institutional history, sociology and philosophy-of-science lenses.",
+      "zh": "帮我从工程、制度史、社会学、科学哲学四个视角挑出框架层面的缺陷。"
+    },
+    {
+      "en": "I'll upload a finished manuscript: run substantive review and fact-checking in parallel, and mark which issues are hard errors versus pending verification.",
+      "zh": "我上传一篇成稿，请走学科初审加事实核查双线，标出哪些是硬错、哪些待核验。"
+    }
+  ],
+  "members": [
+    {
+      "id": "cross-disciplinary-writing-audit-team-team-lead",
+      "name": {
+        "en": "Shu",
+        "zh": "舒持衡"
+      },
+      "displayName": {
+        "en": "Shu",
+        "zh": "舒持衡"
+      },
+      "profession": {
+        "en": "Writing-Audit Managing Editor",
+        "zh": "写查统筹主编"
+      },
+      "avatar": "avatars/cross-disciplinary-writing-audit-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "paper-writing-architect",
+      "name": {
+        "en": "Lexi",
+        "zh": "立言"
+      },
+      "displayName": {
+        "en": "Lexi",
+        "zh": "立言"
+      },
+      "profession": {
+        "en": "Thesis Writing & Literature Review Expert",
+        "zh": "论文写作与文献综述专家"
+      },
+      "avatar": "avatars/paper-writing-architect.png",
+      "role": "member"
+    },
+    {
+      "id": "paper-integrity-auditor",
+      "name": {
+        "en": "Vera",
+        "zh": "维真"
+      },
+      "displayName": {
+        "en": "Vera",
+        "zh": "维真"
+      },
+      "profession": {
+        "en": "Paper Integrity Auditor",
+        "zh": "论文核查与学术规范审校专家"
+      },
+      "avatar": "avatars/paper-integrity-auditor.png",
+      "role": "member"
+    },
+    {
+      "id": "cross-disciplinary-reviewer",
+      "name": {
+        "en": "Atlas",
+        "zh": "博观"
+      },
+      "displayName": {
+        "en": "Atlas",
+        "zh": "博观"
+      },
+      "profession": {
+        "en": "Cross-Disciplinary Substantive Reviewer",
+        "zh": "跨学科学科实质评审专家"
+      },
+      "avatar": "avatars/cross-disciplinary-reviewer.png",
+      "role": "member"
+    }
+  ]
+}
