@@ -7,7 +7,7 @@
 ## 一、 系统架构
 
 ```
-                     C:\git_work\agent-commons (单一事实真相源 SSOT)
+                     https://github.com/nuoyazhizhou/agent-commons (单一事实真相源 SSOT)
                      ├── agents/                # 跨平台专家角色定义 (博观, 维真, 立言, 舒持衡)
                      ├── skills/                # 标准化技能库 (符合 SKILL.md 规范)
                      │   ├── chapter-review-protocol/   # 逐章评审与缺陷台账规程
