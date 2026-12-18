@@ -1,0 +1,25 @@
+{
+  "hosts": {
+    "qoder-cn": {"user_dir": ".qoder-cn", "project_dir": ".qoder", "config_env": "QODERCN_CONFIG_DIR", "agents": true},
+    "qoder": {"user_dir": ".qoder", "project_dir": ".qoder", "config_env": "QODER_CONFIG_DIR", "agents": true},
+    "claude": {"user_dir": ".claude", "project_dir": ".claude", "config_env": "CLAUDE_CONFIG_DIR", "agents": true},
+    "cursor": {"user_dir": ".cursor", "project_dir": ".cursor", "agents": true},
+    "kiro": {"user_dir": ".kiro", "project_dir": ".kiro", "agent_format": "kiro", "agents": true},
+    "opencode": {"user_dir": ".config/opencode", "project_dir": ".opencode", "config_env": "OPENCODE_CONFIG_DIR", "agents": true},
+    "codebuddy": {"user_dir": ".codebuddy", "project_dir": ".codebuddy", "agents": true},
+    "cline": {"user_dir": ".cline", "project_dir": ".cline", "agents": false},
+    "grok": {"user_dir": ".grok", "project_dir": ".grok", "config_env": "GROK_HOME", "agents": true},
+    "zed": {"user_dir": ".agents", "project_dir": ".agents", "agents": false},
+    "kimi-code": {"user_dir": ".kimi-code", "project_dir": ".kimi-code", "config_env": "KIMI_CODE_HOME", "agents": false},
+    "zcode": {"user_dir": ".zcode", "project_dir": ".zcode", "agents": false},
+    "trae-global": {"user_dir": ".trae", "project_dir": ".trae", "agents": false},
+    "windsurf": {"user_dir": ".codeium/windsurf", "project_dir": ".windsurf", "agents": false},
+    "qoderwork": {"user_dir": ".qoderwork", "project_dir": null, "agents": false},
+    "comate": {"user_dir": ".comate", "project_dir": ".comate", "agents": false},
+    "vscode": {"user_dir": ".copilot", "project_dir": ".github", "agents": false},
+    "codex": {"user_dir": ".codex", "project_dir": null, "agents": true},
+    "codex-expert": {"user_dir": ".codex", "project_dir": null, "agents": true},
+    "trae": {"user_dir": ".trae-cn", "project_dir": null, "agents": false},
+    "antigravity": {"user_dir": ".gemini/config/plugins", "project_dir": null, "agents": false}
+  }
+}

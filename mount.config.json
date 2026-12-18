@@ -1,0 +1,14 @@
+{
+  "name": "agent-commons",
+  "skills": [
+    "academic-polish",
+    "chapter-review-protocol",
+    "citation-integrity",
+    "paper-integrity-audit",
+    "paper-writing-craft",
+    "scientific-humanization",
+    "simulated-peer-review"
+  ],
+  "skill_source": "skills",
+  "experts": ["cross-disciplinary-writing-audit-team"]
+}

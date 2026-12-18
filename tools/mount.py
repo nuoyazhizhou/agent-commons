@@ -48,6 +48,28 @@ EXPERTS_ROOT = REPO_ROOT / "experts"
 WB_HOME = Path.home() / ".workbuddy"
 WB_MARKET = WB_HOME / "plugins" / "marketplaces" / "my-experts" / "plugins"
 WB_CACHE = WB_HOME / "plugins" / "cache" / "my-experts"
+VSCODE_SKILLS = Path.home() / ".copilot" / "skills"
+
+PORTABLE_HOSTS = {
+    "qoder-cn": (".qoder-cn", ".qoder"),
+    "qoder": (".qoder", ".qoder"),
+    "claude": (".claude", ".claude"),
+    "cursor": (".cursor", ".cursor"),
+    "kiro": (".kiro", ".kiro"),
+    "opencode": (".config/opencode", ".opencode"),
+    "codebuddy": (".codebuddy", ".codebuddy"),
+    "cline": (".cline", ".cline"),
+    "grok": (".grok", ".grok"),
+    "zed": (".agents", ".agents"),
+    "kimi-code": (".kimi-code", ".kimi-code"),
+    "zcode": (".zcode", ".zcode"),
+    "trae-global": (".trae", ".trae"),
+    "windsurf": (".codeium/windsurf", ".windsurf"),
+    "qoderwork": (".qoderwork", None),
+    "comate": (".comate", ".comate"),
+    "vscode": (".copilot", ".github"),
+}
+HOSTS = ("all", "skills", "expert", "codex", "codex-expert", "trae", "antigravity", *PORTABLE_HOSTS)
 
 PLUGIN_REL = Path(".codebuddy-plugin") / "plugin.json"
 
@@ -285,10 +307,108 @@ def targets(names: list[str]) -> list[tuple[str, Path, dict[str, Path]]]:
     return out
 
 
+def vscode_skill_targets() -> list[tuple[str, Path, dict[str, Path]]]:
+    """为 VS Code Copilot 安装公共 skills 池中的所有独立技能包。"""
+    out: list[tuple[str, Path, dict[str, Path]]] = []
+    for skill_dir in sorted(SKILLS_ROOT.iterdir(), key=lambda path: path.name):
+        if not skill_dir.is_dir():
+            continue
+        skill_file = skill_dir / "SKILL.md"
+        if not skill_file.is_file():
+            continue
+        plan: dict[str, Path] = {}
+        for item, rel in _walk(skill_dir):
+            if item.is_file() and not _is_link(item):
+                plan[rel.as_posix()] = item
+        out.append((f"vscode/{skill_dir.name}", VSCODE_SKILLS / skill_dir.name, plan))
+    return out
+
+
+def workbuddy_skill_targets() -> list[tuple[str, Path, dict[str, Path]]]:
+    out: list[tuple[str, Path, dict[str, Path]]] = []
+    for skill_dir in sorted(SKILLS_ROOT.iterdir(), key=lambda path: path.name):
+        if not skill_dir.is_dir() or not (skill_dir / "SKILL.md").is_file():
+            continue
+        plan = {rel.as_posix(): item for item, rel in _walk(skill_dir) if item.is_file() and not _is_link(item)}
+        out.append((f"workbuddy-skills/{skill_dir.name}", Path.home() / ".workbuddy" / "skills" / skill_dir.name, plan))
+    return out
+
+
+def host_initialized(host: str) -> bool:
+    if host == "vscode":
+        root = Path.home() / ".copilot"
+        return root.is_dir() or (root / "skills").is_dir()
+    if host == "codex" or host == "codex-expert":
+        return (Path.home() / ".codex").is_dir()
+    if host == "trae":
+        root = Path.home() / ".trae-cn"
+        return root.is_dir() and any((root / name).is_file() for name in ("argv.json", "plugin-config.json", "installed-plugins.json"))
+    if host == "antigravity":
+        root = Path.home() / ".gemini"
+        return (root / "config" / "plugins").is_dir() or (root / "antigravity").is_dir()
+    if host not in PORTABLE_HOSTS:
+        return False
+    user_dir, _ = PORTABLE_HOSTS[host]
+    root = Path.home() / user_dir
+    managed = root / "skills"
+    return root.is_dir() and (
+        any((root / name).is_file() for name in ("argv.json", "settings.json", "config.json", "config.toml", "opencode.json"))
+        or managed.is_dir()
+    )
+
+
+def portable_skill_targets(host: str, project: Path | None = None) -> list[tuple[str, Path, dict[str, Path]]]:
+    if host not in PORTABLE_HOSTS:
+        return []
+    user_dir, project_dir = PORTABLE_HOSTS[host]
+    root = (project if project is not None else Path.home()) / (project_dir if project is not None and project_dir else user_dir)
+    skill_root = root / "skills"
+    out: list[tuple[str, Path, dict[str, Path]]] = []
+    for skill_dir in sorted(SKILLS_ROOT.iterdir(), key=lambda path: path.name):
+        skill_file = skill_dir / "SKILL.md"
+        if not skill_dir.is_dir() or not skill_file.is_file():
+            continue
+        plan = {rel.as_posix(): item for item, rel in _walk(skill_dir) if item.is_file() and not _is_link(item)}
+        out.append((f"{host}/{skill_dir.name}", skill_root / skill_dir.name, plan))
+    return out
+
+
+def special_skill_targets(host: str) -> list[tuple[str, Path, dict[str, Path]]]:
+    roots = {
+        "codex": Path.home() / ".codex" / "skills",
+        "codex-expert": Path.home() / ".codex" / "skills",
+        "trae": Path.home() / ".trae-cn" / "skills",
+        "antigravity": Path.home() / ".gemini" / "config" / "plugins",
+    }
+    if host not in roots:
+        return []
+    out = []
+    for skill_dir in sorted(SKILLS_ROOT.iterdir(), key=lambda path: path.name):
+        if not skill_dir.is_dir() or not (skill_dir / "SKILL.md").is_file():
+            continue
+        plan = {rel.as_posix(): item for item, rel in _walk(skill_dir) if item.is_file() and not _is_link(item)}
+        out.append((f"{host}/{skill_dir.name}", roots[host] / skill_dir.name, plan))
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
+    help_aliases = {"?", "-?", "--?", "/?", "-h", "--h", "/h", "h",
+                    "help", "-help", "--help", "/help"}
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if len(raw_argv) == 1 and raw_argv[0].lower() in help_aliases:
+        argv = ["--help"]
+    else:
+        argv = ["--help" if item.lower() in help_aliases else item for item in raw_argv]
     parser = argparse.ArgumentParser(description="合成并挂载专家包到 WorkBuddy，或只检漂移")
     parser.add_argument("--check", action="store_true", help="只比对不落盘（默认行为）")
     parser.add_argument("--apply", action="store_true", help="写入落点")
+    parser.add_argument(
+        "--host",
+        choices=HOSTS,
+        default="all",
+        help="选择宿主；默认 all，与 cw-alm 同一平台表",
+    )
+    parser.add_argument("--project", type=Path, help="为项目范围宿主指定现有项目目录")
     parser.add_argument("--expert", action="append", metavar="NAME", help="只处理指定专家包（可重复）")
     parser.add_argument("--export", metavar="DIR", help="只把完整包合成到 DIR，不碰宿主")
     parser.add_argument(
@@ -335,7 +455,30 @@ def main(argv: list[str] | None = None) -> int:
 
     results = []
     drifted = 0
-    for label, dest, plan in targets(names):
+    mount_targets = []
+    if args.host in ("expert", "all"):
+        mount_targets.extend(targets(names))
+    if args.host in ("skills", "all"):
+        mount_targets.extend(workbuddy_skill_targets())
+    if args.host == "vscode":
+        mount_targets.extend(vscode_skill_targets())
+    elif args.host in PORTABLE_HOSTS:
+        project = args.project.resolve() if args.project is not None else None
+        if project is not None and not project.is_dir():
+            print(f"失败：项目目录不存在 {project}", file=sys.stderr)
+            return EXIT_USAGE
+        mount_targets.extend(portable_skill_targets(args.host, project))
+    elif args.host in ("codex", "codex-expert", "trae", "antigravity"):
+        mount_targets.extend(special_skill_targets(args.host))
+    elif args.host == "all":
+        mount_targets.extend(vscode_skill_targets())
+        for host in PORTABLE_HOSTS:
+            if host != "vscode" and host_initialized(host):
+                mount_targets.extend(portable_skill_targets(host))
+        for host in ("codex", "codex-expert", "trae", "antigravity"):
+            if host_initialized(host):
+                mount_targets.extend(special_skill_targets(host))
+    for label, dest, plan in mount_targets:
         problems = diff(plan, dest)
         drifted += bool(problems)
         results.append(

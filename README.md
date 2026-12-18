@@ -86,6 +86,25 @@ python tools/mount.py --export dist  # 只产出可打包分发的完整目录
 把 `skills/` 下需要的目录拷或链到对应宿主的技能目录（`~/.workbuddy/skills/`、
 `~/.gemini/skills/`、`~/.codex/skills/` 等）。技能是自包含的，不依赖 `agents/`。
 
+VS Code Copilot：
+
+```bash
+python tools/mount.py --apply --host vscode
+python tools/mount.py --check --host vscode
+```
+
+宿主平台与 `cw-alm` 一致：除 VS Code 外还支持 `all`、`workbuddy`、`skills`、
+`expert`、`codex`、`codex-expert`、`trae`、`antigravity` 以及各可移植宿主。
+
+通用挂载器：
+
+```bash
+python tools/mount_common.py check --config mount.config.json
+python tools/mount_common.py apply --config mount.config.json
+python tools/mount_common.py check --config mount.config.json --host vscode
+python tools/mount_common.py apply --config mount.config.json --host vscode
+```
+
 ---
 
 ## 四、仓库卫生
