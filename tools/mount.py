@@ -485,6 +485,11 @@ def main(argv: list[str] | None = None) -> int:
             {"target": label, "path": str(dest), "files": len(plan), "ok": not problems, "problems": problems}
         )
         if args.apply:
+            if _is_link(dest):
+                # 映射落点（Junction 指向公共池）：copy2 穿透后是「拷贝给同一文件」
+                # 必报 WinError 32，且删除/清理会穿透 SSOT；内容天然同步，整体跳过。
+                print(f"SKIP  {label:<44} files={len(plan)}（映射落点，不拷不删）")
+                continue
             written, stripped = apply(plan, dest)
             print(f"APPLY {label:<44} files={written}")
             for rel in stripped:
