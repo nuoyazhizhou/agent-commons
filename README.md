@@ -123,7 +123,7 @@ Junction，实测 7 个全是实副本；`cache` 落点的 README 还比 `market
 不会出现「铺好了但宿主拒绝加载」。
 
 ```bash
-C:/Python314/python.exe -m pytest tests/ -q   # 24 例：合成规则 / 漂移检出 / 写穿防御 / 退出码
+python -m pytest tests/ -q           # 24 例：合成规则 / 漂移检出 / 写穿防御 / 退出码
 ```
 
 

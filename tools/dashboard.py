@@ -526,7 +526,7 @@ def render_html_dashboard(stats: Dict[str, Any], items: List[Dict[str, Any]], ti
 
 def main():
     parser = argparse.ArgumentParser(description="Agent Commons 评审台账解析与静态快照看板")
-    parser.add_argument("--file", "-f", default="c:/git_work/socio-protocolics/.local/评审台账.md", help="指定待解析的 Markdown 台账路径")
+    parser.add_argument("--file", "-f", default="评审台账.md", help="指定待解析的 Markdown 台账路径（默认当前目录）")
     parser.add_argument("--structured", action="store_true", help="读取显式四维状态 JSON（推荐）")
     parser.add_argument("--cli", action="store_true", help="打印终端/控制台 Markdown 概览")
     parser.add_argument("--html", "-o", help="输出单文件 HTML 交互看板路径")
